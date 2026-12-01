@@ -22,16 +22,6 @@
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
       "automergeType": "pr"
-    },
-    {
-      "description": "Require review for tool versions updated by regex managers",
-      "matchManagers": ["custom.regex"],
-      "automerge": false
-    },
-    {
-      "description": "Require review for mise-managed tool versions",
-      "matchManagers": ["mise"],
-      "automerge": false
     }
   ]
 }
