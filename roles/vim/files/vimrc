@@ -16,6 +16,8 @@ Plug 'pearofducks/ansible-vim'                " Ansible syntax support
 Plug 'aliou/bats.vim'                         " Bats syntax
 Plug 'prisma/vim-prisma'                      " Prisma schema syntax
 Plug 'wuelnerdotexe/vim-astro'                " Astro syntax and indentation
+Plug 'florentc/vim-tla'                       " TLA+ syntax
+Plug 'leanprover/lean.vim'                    " Lean 4 syntax
 " Copilot
 Plug 'github/copilot.vim'                     " GitHub Copilot
 
