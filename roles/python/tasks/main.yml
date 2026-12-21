@@ -21,9 +21,14 @@
     python_uv_selected_tools: >-
       {{ python_uv_tools
          + (python_uv_tools_macos_arm64 if ansible_facts['distribution'] == 'MacOSX'
-            and ansible_facts['machine'] == 'arm64' else [])
-         + (python_uv_tools_linux_x86_64 if ansible_facts['system'] == 'Linux'
-            and ansible_facts['machine'] == 'x86_64' else []) }}
+            and ansible_facts['machine'] == 'arm64'
+            and (ansible_facts['distribution_version'] | ansible.builtin.version('26.2', '>=')) else [])
+         + (python_uv_tools_linux_x86_64 if ansible_facts['machine'] == 'x86_64'
+            and (ansible_facts['distribution'] == 'Fedora'
+                 or (ansible_facts['distribution'] == 'CentOS'
+                     and ansible_facts['distribution_major_version'] | int >= 9)
+                 or (ansible_facts['distribution'] == 'Ubuntu'
+                     and ansible_facts['distribution_major_version'] | int >= 22)) else []) }}
 
 - name: Check standalone uv installation
   when: python_uv_standalone
