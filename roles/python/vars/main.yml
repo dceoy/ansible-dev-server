@@ -1,4 +1,8 @@
 ---
+python_uv_tools_macos_arm64:
+  - muse-inference
+python_uv_tools_linux_x86_64:
+  - muse-inference
 python_uv_tools:
   - cfn-lint
   - checkov

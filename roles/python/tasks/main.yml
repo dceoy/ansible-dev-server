@@ -18,7 +18,12 @@
   ansible.builtin.set_fact:
     python_uv_standalone: "{{ ansible_facts['distribution'] != 'MacOSX' and not ((python_system_uv.stat | default({})).exists | default(false)) }}"
     python_uv_executable: "{{ python_homebrew_prefix.stdout ~ '/bin/uv' if ansible_facts['distribution'] == 'MacOSX' else '/usr/bin/uv' if ((python_system_uv.stat | default({})).exists | default(false)) else ansible_facts['env']['HOME'] ~ '/.local/bin/uv' }}"
-    python_uv_selected_tools: "{{ python_uv_tools }}"
+    python_uv_selected_tools: >-
+      {{ python_uv_tools
+         + (python_uv_tools_macos_arm64 if ansible_facts['distribution'] == 'MacOSX'
+            and ansible_facts['machine'] == 'arm64' else [])
+         + (python_uv_tools_linux_x86_64 if ansible_facts['system'] == 'Linux'
+            and ansible_facts['machine'] == 'x86_64' else []) }}
 
 - name: Check standalone uv installation
   when: python_uv_standalone
