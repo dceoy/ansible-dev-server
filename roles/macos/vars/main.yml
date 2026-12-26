@@ -72,7 +72,6 @@ macos_brew_packages:
   - sqlite
   - syft
   - tenv
-  - tflint
   - tig
   - tmux
   - tree
@@ -100,5 +99,6 @@ macos_brew_cask_packages:
   - google-japanese-ime
   - microsoft-office
   - slack
+  - terraform-linters/tap/tflint
   - visual-studio-code
   - xquartz
