@@ -57,9 +57,21 @@
       export https_proxy="${HTTPS_PROXY}"
       export no_proxy="${NO_PROXY}"
 
-- name: Put ~/.zshrc
+- name: Fetch litmus.zsh from litmus-zsh-theme
+  ansible.builtin.uri:
+    url: https://raw.githubusercontent.com/dceoy/litmus-zsh-theme/main/litmus.zsh
+    return_content: true
+  check_mode: false
+  register: cli_litmus_zsh
+
+- name: Put ~/.zshrc with litmus.zsh embedded
   ansible.builtin.copy:
-    src: zshrc
+    content: |
+      {{ lookup('ansible.builtin.file', 'zshrc') }}
+
+      # BEGIN ANSIBLE MANAGED BLOCK: litmus-zsh-theme
+      {{ cli_litmus_zsh.content | trim }}
+      # END ANSIBLE MANAGED BLOCK: litmus-zsh-theme
     dest: "{{ ansible_facts['env']['HOME'] }}/.zshrc"
     mode: "0644"
     backup: true
