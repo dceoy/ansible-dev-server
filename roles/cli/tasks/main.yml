@@ -70,7 +70,7 @@
       {{ lookup('ansible.builtin.file', 'zshrc') }}
 
       # BEGIN ANSIBLE MANAGED BLOCK: litmus-zsh-theme
-      {{ cli_litmus_zsh.content | trim }}
+      {{ cli_litmus_zsh.content | regex_replace('\A#!.*\n', '') | trim }}
       # END ANSIBLE MANAGED BLOCK: litmus-zsh-theme
     dest: "{{ ansible_facts['env']['HOME'] }}/.zshrc"
     mode: "0644"

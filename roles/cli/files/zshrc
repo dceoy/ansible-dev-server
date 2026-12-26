@@ -2,6 +2,9 @@
 
 autoload -Uz add-zsh-hook
 
+# Use `function name {` for public names: `name() {` is a parse error when an
+# alias with the same name already exists, e.g. from ~/.zprofile
+
 # ------------------------------------------------------------------------------
 # Environment
 # ------------------------------------------------------------------------------
@@ -30,7 +33,7 @@ setopt hist_verify             # show expanded history before running it
 setopt share_history           # share history between sessions
 
 # history: list everything, history -c: clear, others: same as `fc -l`
-history() {
+function history {
   if [[ "$1" == '-c' ]]; then
     read -q '?Delete all command history? [y/N] ' || { print; return 1 }
     print
@@ -56,7 +59,7 @@ setopt long_list_jobs
 unsetopt flow_control          # free Ctrl-S and Ctrl-Q
 
 # d: list recent directories, 1-9: jump to one of them
-d() {
+function d {
   if (( $# )); then
     dirs "$@"
   else
