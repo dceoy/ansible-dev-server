@@ -1,6 +1,5 @@
 ---
 macos_brew_packages:
-  - act
   - actionlint
   - ansible
   - ansible-lint
@@ -14,12 +13,10 @@ macos_brew_packages:
   - cloudflared
   - cloudformation-guard
   - container
-  - copilot-cli
   - coreutils
   - cosign
   - curl
   - diffutils
-  - direnv
   - fd
   - ffmpeg
   - findutils
@@ -38,6 +35,7 @@ macos_brew_packages:
   - grype
   - gzip
   - hadolint
+  - hashicorp/tap/terraform
   - hdf5
   - herdr
   - htop
@@ -52,7 +50,6 @@ macos_brew_packages:
   - nkf
   - nmap
   - node
-  - ollama
   - osv-scanner
   - pandoc
   - pbzip2
@@ -66,13 +63,13 @@ macos_brew_packages:
   - ripgrep
   - rsync
   - ruby
+  - semgrep
   - sevenzip
   - shellcheck
   - shfmt
   - sqlite
   - syft
-  - tenv
-  - tig
+  - terragrunt
   - tmux
   - tree
   - trivy
@@ -90,6 +87,7 @@ macos_brew_cask_packages:
   - chatgpt
   - claude
   - claude-code
+  - copilot-cli
   - docker-desktop
   - drawio
   - gcloud-cli
