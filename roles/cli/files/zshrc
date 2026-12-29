@@ -6,6 +6,7 @@ autoload -Uz add-zsh-hook
 # Environment
 # ------------------------------------------------------------------------------
 export PATH="${HOME}/bin:${HOME}/.local/bin:/usr/local/bin:${PATH}"
+export LANG="${LANG:-en_US.UTF-8}"
 export PAGER="${PAGER:-less}"
 export LESS="${LESS:--R}"
 export LSCOLORS="${LSCOLORS:-Gxfxcxdxbxegedabagacad}"  # BSD ls (macOS)
