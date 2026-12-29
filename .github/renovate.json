@@ -12,8 +12,7 @@
         "https://raw\\.githubusercontent\\.com/(?<depName>[^/]+/[^/]+)/(?<currentDigest>[0-9a-f]{40})/[^\\s\"']+"
       ],
       "currentValueTemplate": "master",
-      "packageNameTemplate": "https://github.com/{{depName}}",
-      "datasourceTemplate": "git-refs"
+      "datasourceTemplate": "github-digest"
     }
   ],
   "packageRules": [

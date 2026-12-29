@@ -13,7 +13,7 @@
 
 - name: Download install-latest-vim installer
   ansible.builtin.get_url:
-    url: https://raw.githubusercontent.com/dceoy/install-latest-vim/aae0875c9a5a9c34fabb36e303535a9fd07514f8/install_latest_vim.sh
+    url: https://raw.githubusercontent.com/dceoy/install-latest-vim/b978806ccc1875fa8e7e649de96295ec0c2476c8/install_latest_vim.sh
     dest: "{{ vim_installer.path }}"
     mode: "0755"
     force: true
