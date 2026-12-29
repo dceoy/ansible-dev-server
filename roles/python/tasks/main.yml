@@ -98,13 +98,3 @@
       - --all
   register: python_uv_tool_upgrade
   changed_when: "'Nothing to upgrade' not in (python_uv_tool_upgrade.stdout + python_uv_tool_upgrade.stderr)"
-
-- name: Add uv tools to PATH
-  ansible.builtin.blockinfile:
-    create: true
-    dest: "{{ ansible_facts['env']['HOME'] }}/.zprofile"
-    marker: "# {mark} ANSIBLE MANAGED BLOCK: Python tools"
-    mode: "0644"
-    state: present
-    block: |
-      export PATH="${PATH}:${HOME}/.local/bin"
