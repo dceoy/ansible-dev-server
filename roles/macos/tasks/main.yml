@@ -10,6 +10,11 @@
   changed_when: true
   failed_when: false
 
+- name: Update homebrew
+  become: false
+  community.general.homebrew:
+    update_homebrew: true
+
 - name: Tap homebrew repositories
   become: false
   when: macos_brew_taps is defined
@@ -18,10 +23,9 @@
     state: present
     trust: true
 
-- name: Update homebrew and upgrade all packages
+- name: Upgrade all homebrew packages
   become: false
   community.general.homebrew:
-    update_homebrew: true
     upgrade_all: true
 
 - name: Install packages
