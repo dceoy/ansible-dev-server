@@ -1,4 +1,7 @@
 ---
+macos_brew_taps:
+  - hashicorp/tap
+  - terraform-linters/tap
 macos_brew_packages:
   - actionlint
   - ansible

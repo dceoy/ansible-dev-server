@@ -10,6 +10,14 @@
   changed_when: true
   failed_when: false
 
+- name: Tap homebrew repositories
+  become: false
+  when: macos_brew_taps is defined
+  community.general.homebrew_tap:
+    name: "{{ macos_brew_taps }}"
+    state: present
+    trust: true
+
 - name: Update homebrew and upgrade all packages
   become: false
   community.general.homebrew:
